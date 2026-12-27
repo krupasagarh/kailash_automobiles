@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/static/kailash/favicon.png" type="image/png">
+  <title>Invoice review | {{ shop_name }}</title>
+  <style>
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #faf7f1; color: #1f1a16; }
+    .wrap { width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 22px 0 40px; }
+    a { color: #c8102e; font-weight: 700; text-decoration: none; }
+    .card { background: #ffffff; border: 1px solid #e4dccf; border-radius: 18px; padding: 18px; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e4dccf; }
+    button { min-height: 44px; border: 0; border-radius: 999px; background: #c8102e; color: #fff; font-weight: 800; padding: 0 16px; }
+    .muted { color: #5f564c; }
+    .err { background: #ffd6d6; color: #9b0c24; padding: 10px 12px; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="/kailash/admin">Back to stock admin</a></p>
+    <h1>Purchase invoice</h1>
+    <div class="card">
+      <p><strong>{{ item.supplier_name or 'Supplier not read' }}</strong></p>
+      <p class="muted">Invoice {{ item.invoice_no or '—' }} · {{ item.invoice_date or '—' }} · GSTIN {{ item.supplier_gstin or '—' }}</p>
+      <p>Status: {{ item.status }}</p>
+      {% if item.error %}<div class="err">{{ item.error }}</div>{% endif %}
+      {% if parsed.lines %}
+      <p>{{ parsed.line_count }} lines · {{ parsed.qty_total|int if parsed.qty_total == parsed.qty_total|int else parsed.qty_total }} pieces</p>
+      <table>
+        <thead><tr><th>#</th><th>Part number</th><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>
+        <tbody>
+          {% for line in parsed.lines %}
+          <tr>
+            <td>{{ line.line_no }}</td>
+            <td>{{ line.part_number }}</td>
+            <td>{{ line.description }}</td>
+            <td>{{ line.qty|int if line.qty == line.qty|int else line.qty }}</td>
+            <td>₹{{ '%.2f'|format(line.rate_paise / 100) }}</td>
+            <td>₹{{ '%.2f'|format(line.amount_paise / 100) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+      {% if item.status == 'parsed' %}
+      <form method="post" action="/kailash/admin/imports/{{ item.id }}/confirm" style="margin-top:16px">
+        <button type="submit">Add this invoice to stock</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

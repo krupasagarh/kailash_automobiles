@@ -1,0 +1,58 @@
+{% include "kailash_head.html" %}
+{% include "kailash_top.html" %}
+  <main class="page">
+    <section class="page-hero">
+      <p class="eyebrow">Products</p>
+      <h1>Spares and oils sold at the Tiptur shop.</h1>
+      <p class="prose">Pick a spare group to check what is on the shelf. The public list shows the part name and whether it is available. Part numbers, rates and exact quantity stay with the shop.</p>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Shelf groups</div>
+          <h2>Pick the kind of spare</h2>
+        </div>
+      </div>
+      <div class="cats" id="cats">
+        <a class="cat" href="#stock" data-category="Brakes"><img src="/static/kailash/categories/brakes.png" alt="">Brakes<span>Shoes, pads, wheel cylinders</span></a>
+        <a class="cat" href="#stock" data-category="Filters"><img src="/static/kailash/categories/filters.png" alt="">Filters<span>Oil, diesel, air</span></a>
+        <a class="cat" href="#stock" data-category="Suspension"><img src="/static/kailash/categories/suspension.png" alt="">Suspension<span>Arms and strut bearings</span></a>
+        <a class="cat" href="#stock" data-category="Engine"><img src="/static/kailash/categories/engine.png" alt="">Engine<span>Pumps, rings, thermostats</span></a>
+        <a class="cat" href="#stock" data-category="Clutch"><img src="/static/kailash/categories/clutch.png" alt="">Clutch<span>Synchro rings and kits</span></a>
+        <a class="cat" href="#stock" data-category="Cooling"><img src="/static/kailash/categories/cooling.png" alt="">Cooling<span>Water pumps and hoses</span></a>
+        <a class="cat" href="#stock" data-category="Electrical"><img src="/static/kailash/categories/electrical.png" alt="">Electrical<span>Switches and window regulators</span></a>
+        <a class="cat" href="#stock" data-category="Body"><img src="/static/kailash/categories/body.png" alt="">Body<span>Door locks and fittings</span></a>
+        <a class="cat" href="#stock" data-category="Steering"><img src="/static/kailash/categories/steering.png" alt="">Steering<span>Tie-rod joints and links</span></a>
+        <a class="cat" href="#stock" data-category="Consumables"><img src="/static/kailash/categories/consumables.png" alt="">Consumables<span>Cables, seals, small fittings</span></a>
+        <a class="cat" href="#oils" data-category="Oils"><img src="/static/kailash/categories/oils.png" alt="">Oils<span>Shell, Castrol, other brands</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="oils">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Authorised oil dealer</div>
+          <h2>Shell, Castrol, and other major oils</h2>
+        </div>
+      </div>
+      <div class="oils">
+        <a class="oil" href="https://wa.me/919980000778?text=Hi%20Kailash%20Automobiles%2C%20I%20need%20Shell%20oil.">
+          <img src="/static/kailash/oils/shell.jpg" alt="Shell Helix Ultra oil">
+          <strong>Shell</strong>
+          <span>Authorised dealer · ask for the grade</span>
+        </a>
+        <a class="oil pack" href="https://wa.me/919980000778?text=Hi%20Kailash%20Automobiles%2C%20I%20need%20Castrol%20oil.">
+          <img src="/static/kailash/oils/castrol.jpg" alt="Castrol GTX oil bottles">
+          <strong>Castrol</strong>
+          <span>Authorised dealer · ask for the grade</span>
+        </a>
+        <a class="oil plain" href="https://wa.me/919980000778?text=Hi%20Kailash%20Automobiles%2C%20I%20need%20engine%20oil.">
+          <strong>Other major brands</strong>
+          <span>Tell us the vehicle and grade</span>
+        </a>
+      </div>
+    </section>
+{% include "kailash_request.html" %}
+  </main>
+{% include "kailash_bottom.html" %}

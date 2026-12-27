@@ -1,0 +1,49 @@
+{% include "kailash_head.html" %}
+{% include "kailash_top.html" %}
+  <main class="page">
+    <section class="page-hero">
+      <p class="eyebrow">Contact</p>
+      <h1>Call, WhatsApp, or visit the Tiptur shop.</h1>
+      <p class="prose">Send the make and model, the number on the old piece, or a photo of the failed spare. The shop will check the shelf and confirm the genuine part.</p>
+    </section>
+
+    <section class="section">
+      <div class="contact-grid">
+        <article class="contact-card">
+          <h3>Shop</h3>
+          <p>{{ shop_name }}</p>
+          <p>{{ address_line }}</p>
+          <p>Only this shop · B H Road, Tiptur</p>
+        </article>
+        <article class="contact-card">
+          <h3>Call</h3>
+          <p><a href="tel:{{ phone_tel }}">{{ phone_display }}</a></p>
+          <p><a href="tel:{{ mobile_tel }}">{{ mobile_display }}</a></p>
+        </article>
+        <article class="contact-card">
+          <h3>WhatsApp</h3>
+          <p>Send the old number or a photo of the spare.</p>
+          <p><a href="https://wa.me/919980000778?text=Hi%20Kailash%20Automobiles%2C%20I%20need%20a%20spare%20part.">WhatsApp {{ mobile_display }}</a></p>
+        </article>
+      </div>
+    </section>
+
+{% include "kailash_request.html" %}
+
+    <section class="section">
+      <div class="fit">
+        <div>
+          <div class="eyebrow">Before you come</div>
+          <h2>Check the shelf from this page.</h2>
+          <p>Type the part name at the top, or find the spare by vehicle. The public list shows the spare name and whether it is available. Confirm the fitment with the shop before you travel from another district.</p>
+        </div>
+        <div>
+          <p><strong>Useful pages</strong></p>
+          <p><a class="more-link" href="/kailash/products">Products</a><br>
+          <a class="more-link" href="/kailash/brands">Brands</a><br>
+          <a class="more-link" href="/kailash/catalogues">Catalogues</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+{% include "kailash_bottom.html" %}

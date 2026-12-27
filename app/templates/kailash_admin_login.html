@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/static/kailash/favicon.png" type="image/png">
+  <title>Admin login | {{ shop_name }}</title>
+  <style>
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #faf7f1; color: #1f1a16; }
+    main { width: min(420px, calc(100% - 32px)); margin: 48px auto; background: #ffffff; border: 1px solid #e4dccf; border-radius: 18px; padding: 22px; }
+    .admin-logo { display: block; width: min(220px, 100%); height: auto; margin: 0 auto 14px; }
+    h1 { margin: 0 0 8px; font-size: 26px; color: #c8102e; }
+    p { color: #5f564c; }
+    label { display: block; font-weight: 700; margin: 14px 0 6px; }
+    input { width: 100%; min-height: 44px; border: 1px solid #e4dccf; border-radius: 12px; padding: 0 12px; box-sizing: border-box; }
+    button { margin-top: 16px; width: 100%; min-height: 46px; border: 0; border-radius: 999px; background: #c8102e; color: #fff; font-weight: 800; }
+    .err { background: #ffd6d6; color: #9b0c24; padding: 10px 12px; border-radius: 12px; }
+    a { color: #c8102e; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="admin-logo" src="/static/kailash/logo.png?v=1" alt="{{ shop_name }}">
+    <h1>{{ shop_name }} admin</h1>
+    {% if needs_setup %}
+    <p>Set the shop admin password. You will use it to upload purchase invoices.</p>
+    {% else %}
+    <p>Sign in to upload a purchase invoice and update stock.</p>
+    {% endif %}
+    {% if error %}<div class="err">{{ error }}</div>{% endif %}
+    <form method="post" action="/kailash/admin/login">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required>
+      {% if needs_setup %}
+      <label for="password2">Type it again</label>
+      <input id="password2" name="password2" type="password" required>
+      {% endif %}
+      <button type="submit">{% if needs_setup %}Save password{% else %}Sign in{% endif %}</button>
+    </form>
+    <p><a href="/kailash/">Back to shop page</a></p>
+  </main>
+</body>
+</html>

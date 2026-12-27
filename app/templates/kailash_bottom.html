@@ -1,0 +1,397 @@
+  <footer>
+    <div class="foot">
+      <div>
+        <a class="foot-logo" href="/kailash/">
+          <img src="/static/kailash/logo.png?v=1" alt="{{ shop_name }}">
+        </a>
+        <p>{{ address_line }}</p>
+        <p>
+          <a href="/kailash/">Home</a> ·
+          <a href="/kailash/about">About Us</a> ·
+          <a href="/kailash/products">Products</a> ·
+          <a href="/kailash/brands">Brands</a> ·
+          <a href="/kailash/catalogues">Catalogues</a> ·
+          <a href="/kailash/contact">Contact</a>
+        </p>
+        <p><a class="staff-link" href="/kailash/admin">Staff login</a></p>
+      </div>
+      <div>
+        <h3>Call</h3>
+        <p><a href="tel:{{ phone_tel }}">{{ phone_display }}</a></p>
+        <p><a href="tel:{{ mobile_tel }}">{{ mobile_display }}</a></p>
+      </div>
+      <div>
+        <h3>WhatsApp</h3>
+        <p><a href="https://wa.me/919980000778?text=Hi%20Kailash%20Automobiles%2C%20I%20need%20a%20spare%20part.">Send the old number</a></p>
+      </div>
+    </div>
+    <div class="copy">
+      <div class="foot">{{ shop_name }}, B H Road, {{ city_name }}.</div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/919980000778?text=Hi%20Kailash%20Automobiles%2C%20I%20need%20a%20spare%20part." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4A10.6 10.6 0 0 1 5.3 16C5.3 10.1 10.1 5.3 16 5.3S26.7 10.1 26.7 16 21.9 26.7 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  </a>
+  <script>
+    (function () {
+      var toggle = document.getElementById("nav-toggle");
+      var nav = document.getElementById("site-nav");
+      if (toggle && nav) {
+        toggle.addEventListener("click", function () {
+          var open = !nav.classList.contains("is-open");
+          nav.classList.toggle("is-open", open);
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+      }
+      var header = document.querySelector(".header");
+      var lastScroll = window.scrollY || 0;
+      var scrollTick = false;
+      var ignoreScrollUntil = 0;
+      function setSearchHidden(hide) {
+        if (!header) return;
+        var hidden = header.classList.contains("is-compact");
+        if (hidden === hide) return;
+        var before = header.getBoundingClientRect().height;
+        header.classList.toggle("is-compact", hide);
+        var after = header.getBoundingClientRect().height;
+        var delta = before - after;
+        if (delta) {
+          window.scrollTo(0, Math.max(0, (window.scrollY || 0) + delta));
+        }
+        lastScroll = window.scrollY || 0;
+        ignoreScrollUntil = Date.now() + 180;
+      }
+      function syncSearchBar() {
+        scrollTick = false;
+        if (!header) return;
+        if (Date.now() < ignoreScrollUntil) {
+          lastScroll = window.scrollY || 0;
+          return;
+        }
+        var y = window.scrollY || 0;
+        var searchBox = document.getElementById("q");
+        if (searchBox && document.activeElement === searchBox) {
+          setSearchHidden(false);
+          lastScroll = y;
+          return;
+        }
+        if (y <= 16) {
+          setSearchHidden(false);
+        } else if (y > lastScroll + 18 && y >= 48) {
+          setSearchHidden(true);
+        } else if (y < lastScroll - 36) {
+          setSearchHidden(false);
+        }
+        lastScroll = window.scrollY || 0;
+      }
+      window.addEventListener("scroll", function () {
+        if (scrollTick) return;
+        scrollTick = true;
+        window.requestAnimationFrame(syncSearchBar);
+      }, { passive: true });
+      syncSearchBar();
+      var models = {
+        Mahindra: ["Jeeto", "Supro", "Maxximo", "Marshal", "Bolero", "Scorpio", "XUV", "Thar"],
+        Tata: ["Ace", "Intra", "Yodha", "Tiago", "Nexon", "Punch"],
+        Maruti: ["Alto", "WagonR", "Swift", "Dzire", "Eeco", "Brezza"],
+        Hyundai: ["i10", "i20", "Creta", "Venue", "Aura"],
+        Toyota: ["Innova", "Fortuner", "Glanza", "Rumion"],
+        Honda: ["City", "Amaze", "Elevate", "Jazz"],
+        "Ashok Leyland": ["Dost", "Bada Dost", "Partner"]
+      };
+      var logos = {
+        Mahindra: "/static/kailash/brands/mahindra.svg",
+        Tata: "/static/kailash/brands/tata.svg",
+        Maruti: "/static/kailash/brands/maruti.svg",
+        Hyundai: "/static/kailash/brands/hyundai.png",
+        Toyota: "/static/kailash/brands/toyota.png",
+        Honda: "/static/kailash/brands/honda.png",
+        "Ashok Leyland": "/static/kailash/brands/ashok-leyland.svg"
+      };
+      var make = document.getElementById("make");
+      var makeLogo = document.getElementById("make-logo");
+      var model = document.getElementById("model");
+      var year = document.getElementById("year");
+      var category = document.getElementById("category");
+      var categoryLogo = document.getElementById("category-logo");
+      var categoryImages = {
+        Brakes: "/static/kailash/categories/brakes.png",
+        Filters: "/static/kailash/categories/filters.png",
+        Cooling: "/static/kailash/categories/cooling.png",
+        Suspension: "/static/kailash/categories/suspension.png",
+        Clutch: "/static/kailash/categories/clutch.png",
+        Engine: "/static/kailash/categories/engine.png",
+        Electrical: "/static/kailash/categories/electrical.png",
+        Body: "/static/kailash/categories/body.png",
+        Steering: "/static/kailash/categories/steering.png",
+        Consumables: "/static/kailash/categories/consumables.png",
+        Oils: "/static/kailash/categories/oils.png"
+      };
+      function showCategoryLogo() {
+        var src = categoryImages[category.value] || "";
+        categoryLogo.src = src;
+        categoryLogo.alt = category.value ? category.value : "";
+        categoryLogo.classList.toggle("is-empty", !src);
+      }
+      category.addEventListener("change", showCategoryLogo);
+      var result = document.getElementById("result");
+      var finderPop = document.getElementById("finder-pop");
+      var finderScrim = document.getElementById("finder-scrim");
+      var openFinderBtn = document.getElementById("open-finder");
+      function openFinder() {
+        finderPop.classList.add("is-on");
+        finderPop.setAttribute("aria-hidden", "false");
+        finderScrim.hidden = false;
+        finderScrim.classList.add("is-on");
+        openFinderBtn.setAttribute("aria-expanded", "true");
+      }
+      function closeFinder() {
+        finderPop.classList.remove("is-on");
+        finderPop.setAttribute("aria-hidden", "true");
+        finderScrim.hidden = true;
+        finderScrim.classList.remove("is-on");
+        openFinderBtn.setAttribute("aria-expanded", "false");
+      }
+      openFinderBtn.addEventListener("click", openFinder);
+      var openFinderMobile = document.getElementById("open-finder-mobile");
+      if (openFinderMobile) openFinderMobile.addEventListener("click", openFinder);
+      document.getElementById("close-finder").addEventListener("click", closeFinder);
+      finderScrim.addEventListener("click", closeFinder);
+      document.querySelectorAll("[data-open-finder]").forEach(function (item) {
+        item.addEventListener("click", function (event) {
+          if (item.classList.contains("brand")) return;
+          event.preventDefault();
+          openFinder();
+        });
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeFinder();
+      });
+      function showMakeLogo() {
+        var src = logos[make.value] || "";
+        makeLogo.src = src || "";
+        makeLogo.alt = make.value ? make.value + " logo" : "";
+        makeLogo.classList.toggle("is-empty", !src);
+      }
+      for (var y = 2026; y >= 1995; y -= 1) {
+        var option = document.createElement("option");
+        option.value = String(y);
+        option.textContent = String(y);
+        year.appendChild(option);
+      }
+      function show(html) {
+        result.innerHTML = html;
+        result.classList.add("is-on");
+        result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      function wa(text) {
+        return "https://wa.me/919980000778?text=" + encodeURIComponent(text);
+      }
+      make.addEventListener("change", function () {
+        var list = models[make.value] || [];
+        model.innerHTML = "<option value=''>Pick model</option>" + list.map(function (item) {
+          return "<option>" + item + "</option>";
+        }).join("");
+        model.disabled = !list.length;
+        showMakeLogo();
+      });
+      document.querySelectorAll(".brand[data-make]").forEach(function (card) {
+        card.addEventListener("click", function (event) {
+          event.preventDefault();
+          make.value = card.getAttribute("data-make") || "";
+          make.dispatchEvent(new Event("change"));
+          openFinder();
+        });
+      });
+      document.querySelectorAll(".tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".tab").forEach(function (item) { item.classList.remove("is-on"); });
+          tab.classList.add("is-on");
+          var byNumber = tab.getAttribute("data-tab") === "number";
+          document.getElementById("vehicle-form").hidden = byNumber;
+          document.getElementById("number-form").hidden = !byNumber;
+        });
+      });
+      document.getElementById("vehicle-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!make.value || !model.value) {
+          show("<strong>Pick the make and model.</strong> Add the year if you know it.");
+          return;
+        }
+        checkStock("", {
+          make: make.value,
+          model: model.value,
+          year: year.value,
+          category: category.value
+        });
+      });
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+        });
+      }
+      function oilAsk(query) {
+        return /castrol|shell|\boil\b|lubric/i.test(query || "") && !/filter|flter|switch/i.test(query || "");
+      }
+      function renderStock(items, query) {
+        var list = document.getElementById("stock-list");
+        if (!items.length) {
+          if (oilAsk(query) || String(query || "").toLowerCase() === "oils") {
+            list.innerHTML = "<p class='stock-empty'>Shell, Castrol and other major oils are sold at this shop. <a href='" + wa("Hi Kailash Automobiles, I need engine oil: " + query) + "'>WhatsApp the shop</a></p>";
+            return;
+          }
+          list.innerHTML = "<p class='stock-empty'>This spare is not in the current stock. The shop can still arrange a genuine part. <a href='" + wa("Hi Kailash Automobiles, please check if this spare is with you: " + query) + "'>WhatsApp the shop</a></p>";
+          return;
+        }
+        list.innerHTML = items.map(function (item) {
+          var available = !!item.available;
+          var detail = [item.category, item.fitment].filter(Boolean).join(" · ");
+          if (!item.year_recorded) detail = detail ? detail + " · Year not recorded" : "Year not recorded";
+          var catImg = categoryImages[item.category] ? "<img class='cat-thumb' src='" + categoryImages[item.category] + "' alt=''>" : "";
+          return "<div class='stock-row'><div class='stock-main'>" + catImg + "<div><strong>" + escapeHtml(item.name) + "</strong><span>" + escapeHtml(detail || "Ask the shop to confirm the vehicle fitment.") + "</span></div></div><div class='pill " + (available ? "yes" : "no") + "'>" + (available ? "Available" : "Not available") + "</div></div>";
+        }).join("");
+      }
+      function checkStock(query, filters) {
+        var text = (query || "").trim();
+        var params = new URLSearchParams();
+        if (text) params.set("q", text);
+        filters = filters || {};
+        ["make", "model", "year", "category"].forEach(function (key) {
+          if (filters[key]) params.set(key, filters[key]);
+        });
+        if (![text, filters.make, filters.model, filters.year, filters.category].some(Boolean)) {
+          show("<strong>Ask with a vehicle, spare group, or part name.</strong>");
+          return;
+        }
+        openFinder();
+        return fetch("/kailash/availability?" + params.toString())
+          .then(function (response) { return response.json(); })
+          .then(function (data) {
+            var label = text || [filters.make, filters.model, filters.year, filters.category].filter(Boolean).join(" ");
+            renderStock(data.items || [], label);
+            if ((data.items || []).length) {
+              show("<strong>" + escapeHtml(label) + "</strong><p>" + data.items.length + " matching spare" + (data.items.length === 1 ? "" : "s") + " in stock. Confirm the fitment with the shop.</p>");
+            } else if (oilAsk(label) || String(filters.category || "").toLowerCase() === "oils") {
+              show("<strong>Shell, Castrol and other major oils are sold at this shop.</strong><p><a href='" + wa("Hi Kailash Automobiles, I need engine oil: " + label) + "'>WhatsApp the shop</a></p>");
+            } else {
+              show("<strong>This spare is not in the current stock for " + escapeHtml(label) + ".</strong><p>The shop can still arrange a genuine part. <a href='" + wa("Hi Kailash Automobiles, please check stock for " + label) + "'>WhatsApp the shop</a></p>");
+            }
+          });
+      }
+      document.getElementById("stock-search").addEventListener("submit", function (event) {
+        event.preventDefault();
+        checkStock(document.getElementById("stock-q").value);
+      });
+      document.getElementById("number-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var code = document.getElementById("part-no").value.trim();
+        if (!code) {
+          show("<strong>Type the number from the old piece.</strong>");
+          return;
+        }
+        document.getElementById("stock-q").value = code;
+        checkStock(code);
+      });
+      document.getElementById("top-search").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var query = document.getElementById("q").value.trim();
+        document.getElementById("stock-q").value = query;
+        checkStock(query);
+      });
+      var requestForm = document.getElementById("request-form");
+      var requestPhoto = document.getElementById("request-photo");
+      var requestPreview = document.getElementById("request-preview");
+      var requestError = document.getElementById("request-error");
+      var requestDone = document.getElementById("request-done");
+      var requestWa = document.getElementById("request-wa");
+      var requestSentPhoto = document.getElementById("request-sent-photo");
+      var pendingPhoto = null;
+      var pendingMessage = "";
+      function showRequestError(text) {
+        requestError.hidden = !text;
+        requestError.textContent = text || "";
+      }
+      async function sendRequestToShop(file, message, whatsappUrl) {
+        if (file && navigator.canShare) {
+          var shareData = { files: [file], title: "Kailash Automobiles part request", text: message };
+          if (navigator.canShare(shareData)) {
+            try {
+              await navigator.share(shareData);
+              return;
+            } catch (err) {
+              if (err && err.name === "AbortError") return;
+            }
+          }
+        }
+        window.open(whatsappUrl, "_blank", "noopener");
+      }
+      if (requestPhoto && requestPreview) {
+        requestPhoto.addEventListener("change", function () {
+          var file = requestPhoto.files && requestPhoto.files[0];
+          if (!file) {
+            requestPreview.hidden = true;
+            requestPreview.removeAttribute("src");
+            return;
+          }
+          requestPreview.src = URL.createObjectURL(file);
+          requestPreview.hidden = false;
+        });
+      }
+      if (requestForm) {
+        requestForm.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          showRequestError("");
+          var file = requestPhoto.files && requestPhoto.files[0];
+          if (!file) {
+            showRequestError("Upload a photo of the spare.");
+            return;
+          }
+          var body = new FormData(requestForm);
+          var response = await fetch("/kailash/request-part", { method: "POST", body: body });
+          var data = await response.json();
+          if (!response.ok || !data.ok) {
+            showRequestError(data.error || "Could not send the request.");
+            return;
+          }
+          pendingPhoto = file;
+          pendingMessage = data.message;
+          requestForm.hidden = true;
+          requestDone.hidden = false;
+          requestSentPhoto.src = data.photo_url;
+          requestWa.href = data.whatsapp_url;
+          await sendRequestToShop(file, data.message, data.whatsapp_url);
+        });
+      }
+      if (requestWa) {
+        requestWa.addEventListener("click", function (event) {
+          if (pendingPhoto && navigator.canShare) {
+            var shareData = { files: [pendingPhoto], title: "Kailash Automobiles part request", text: pendingMessage };
+            if (navigator.canShare(shareData)) {
+              event.preventDefault();
+              sendRequestToShop(pendingPhoto, pendingMessage, requestWa.href);
+            }
+          }
+        });
+      }
+      document.querySelectorAll(".cat").forEach(function (card) {
+        card.addEventListener("click", function (event) {
+          event.preventDefault();
+          var picked = card.getAttribute("data-category") || "";
+          if (picked === "Oils") {
+            var oils = document.getElementById("oils");
+            if (oils) oils.scrollIntoView({ behavior: "smooth", block: "start" });
+            else window.location.href = "/kailash/products#oils";
+            return;
+          }
+          category.value = picked;
+          showCategoryLogo();
+          openFinder();
+          checkStock("", { category: picked });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

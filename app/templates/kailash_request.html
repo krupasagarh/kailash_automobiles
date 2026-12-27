@@ -1,0 +1,48 @@
+    <section class="section" id="request">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Request a part</div>
+          <h2>Send the spare photo to the shop.</h2>
+        </div>
+      </div>
+      <div class="request-card">
+        <p class="prose">Upload a photo of the failed spare, the old piece, or the number on it. After you submit, WhatsApp opens for the shop with the request and the photo.</p>
+        <form class="request-form" id="request-form">
+          <div class="request-grid">
+            <label>Your name
+              <input name="customer_name" maxlength="80" placeholder="Name">
+            </label>
+            <label>Your phone
+              <input name="customer_phone" maxlength="20" inputmode="tel" placeholder="Mobile number" required>
+            </label>
+            <label>Make
+              <input name="make" maxlength="40" placeholder="Mahindra, Tata, Maruti">
+            </label>
+            <label>Model
+              <input name="model" maxlength="40" placeholder="Jeeto, Ace, Swift">
+            </label>
+            <label>Make year
+              <input name="make_year" maxlength="8" placeholder="2018">
+            </label>
+            <label>Part needed
+              <input name="part_name" maxlength="120" placeholder="Water pump, old number, or spare name" required>
+            </label>
+          </div>
+          <label>Note
+            <textarea name="notes" maxlength="400" rows="3" placeholder="Any other detail for the shop"></textarea>
+          </label>
+          <label class="photo-pick">Photo of the spare
+            <input id="request-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+          </label>
+          <img class="photo-preview" id="request-preview" alt="Selected spare photo" hidden>
+          <p class="request-error" id="request-error" hidden></p>
+          <button class="btn btn-wa" type="submit">Send request on WhatsApp</button>
+        </form>
+        <div class="request-done" id="request-done" hidden>
+          <p><strong>Request ready for the shop.</strong></p>
+          <p>WhatsApp will open for Kailash Automobiles with the part details and photo.</p>
+          <img class="photo-preview" id="request-sent-photo" alt="Uploaded spare photo">
+          <p><a class="btn btn-wa" id="request-wa" href="#">Send to shop WhatsApp</a></p>
+        </div>
+      </div>
+    </section>

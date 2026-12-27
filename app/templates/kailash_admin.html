@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/static/kailash/favicon.png" type="image/png">
+  <title>Stock admin | {{ shop_name }}</title>
+  <style>
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #faf7f1; color: #1f1a16; }
+    .wrap { width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 22px 0 40px; }
+    header { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .admin-logo { display: block; height: 52px; width: auto; margin-bottom: 6px; }
+    h1, h2 { margin: 0; }
+    a { color: #c8102e; font-weight: 700; text-decoration: none; }
+    .card { background: #ffffff; border: 1px solid #e4dccf; border-radius: 18px; padding: 18px; margin-top: 16px; }
+    .stats { display: flex; gap: 18px; margin-top: 10px; color: #5f564c; }
+    .stats strong { display: block; color: #1f1a16; font-size: 22px; }
+    input[type=file] { margin: 12px 0; }
+    .catalogue-form, .catalogue-filter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; align-items: end; }
+    .catalogue-form label, .catalogue-filter label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; }
+    .catalogue-form input, .catalogue-form select, .catalogue-filter input, .catalogue-filter select { min-height: 40px; border: 1px solid #e4dccf; border-radius: 8px; padding: 0 8px; background: #fff; }
+    .catalogue-form button, .catalogue-filter button { min-height: 40px; }
+    .row-actions { display: flex; gap: 10px; align-items: center; }
+    .row-actions form { margin: 0; }
+    .row-actions button { min-height: 32px; padding: 0 10px; background: #9b0c24; }
+    button { min-height: 44px; border: 0; border-radius: 999px; background: #c8102e; color: #fff; font-weight: 800; padding: 0 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e4dccf; vertical-align: top; }
+    .ok { background: #fff4cc; color: #9b0c24; padding: 10px 12px; border-radius: 12px; }
+    .err { background: #ffd6d6; color: #9b0c24; padding: 10px 12px; border-radius: 12px; }
+    .muted { color: #5f564c; }
+    .fitment { display: grid; grid-template-columns: 72px minmax(90px, 1fr) minmax(90px, 1fr) minmax(90px, 1fr) 42px minmax(90px, 1fr) auto; gap: 6px; margin-top: 8px; align-items: center; }
+    .fitment input, .fitment select { min-height: 36px; border: 1px solid #e4dccf; border-radius: 8px; padding: 0 8px; background: #fff; }
+    .fitment button { min-height: 36px; padding: 0 12px; }
+    .fitment img { width: 72px; height: 28px; object-fit: contain; }
+    .fitment img.cat-logo { width: 42px; height: 36px; }
+    .fitment img.is-empty { opacity: 0; }
+    .card { overflow-x: auto; }
+    @media (max-width: 800px) {
+      .fitment { grid-template-columns: 72px 1fr 1fr; }
+      .catalogue-form, .catalogue-filter { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <img class="admin-logo" src="/static/kailash/logo-header.png?v=1" alt="{{ shop_name }}">
+        <h1>Stock admin</h1>
+      </div>
+      <div>
+        <a href="/kailash/">Shop page</a>
+        ·
+        <a href="/kailash/admin/logout">Sign out</a>
+      </div>
+    </header>
+
+    {% if flash %}
+    <p class="{{ 'err' if level == 'err' else 'ok' }}">{{ flash }}</p>
+    {% endif %}
+
+    <section class="card">
+      <h2>Upload purchase invoice</h2>
+      <p class="muted">Upload the supplier PDF. The invoice lines are picked first, then you confirm before stock is updated.</p>
+      <form method="post" action="/kailash/admin/upload" enctype="multipart/form-data">
+        <input type="file" name="pdf" accept="application/pdf,.pdf" required>
+        <button type="submit">Read invoice</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Catalogue repository</h2>
+      <p class="muted">Upload a brand or model catalogue and keep it here for later use. These files stay in admin.</p>
+      <form class="catalogue-form" method="post" action="/kailash/admin/catalogues" enctype="multipart/form-data">
+        <label>Brand
+          <select name="make" required>
+            <option value="">Pick brand</option>
+            {% for make in catalogue_makes %}
+            <option value="{{ make }}">{{ make }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Model
+          <input name="model" maxlength="40" placeholder="Jeeto, Ace, Swift">
+        </label>
+        <label>Title
+          <input name="title" maxlength="120" placeholder="Catalogue name">
+        </label>
+        <label>File
+          <input type="file" name="catalogue" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp" required>
+        </label>
+        <button type="submit">Save catalogue</button>
+      </form>
+      <form class="catalogue-filter" method="get" action="/kailash/admin">
+        <label>Brand
+          <select name="make">
+            <option value="">All brands</option>
+            {% for make in catalogue_makes %}
+            <option value="{{ make }}" {% if catalogue_make == make %}selected{% endif %}>{{ make }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Model
+          <input name="model" value="{{ catalogue_model }}" placeholder="Filter model">
+        </label>
+        <button type="submit">Show catalogues</button>
+      </form>
+      {% if catalogues %}
+      <table>
+        <thead><tr><th>Brand</th><th>Model</th><th>Title</th><th>Saved</th><th></th></tr></thead>
+        <tbody>
+          {% for row in catalogues %}
+          <tr>
+            <td>{{ row.make }}</td>
+            <td>{{ row.model or "All models" }}</td>
+            <td>{{ row.title }}<div class="muted">{{ row.filename }}</div></td>
+            <td>{{ row.created_at }}</td>
+            <td class="row-actions">
+              <a href="/kailash/admin/catalogues/{{ row.id }}">Open</a>
+              <form method="post" action="/kailash/admin/catalogues/{{ row.id }}/delete">
+                <button type="submit">Remove</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="muted">No catalogues saved yet.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>Stock</h2>
+      <p class="muted">Only parts updated from a confirmed purchase invoice are shown here.</p>
+      <div class="stats">
+        <div><strong>{{ part_count }}</strong>parts</div>
+        <div><strong>{{ qty_total|int if qty_total == qty_total|int else qty_total }}</strong>pieces</div>
+      </div>
+      {% if stock %}
+      <table>
+        <thead><tr><th>Part number</th><th>Description</th><th>Qty</th><th>Last rate</th></tr></thead>
+        <tbody>
+          {% for row in stock %}
+          <tr>
+            <td>{{ row.part_number }}</td>
+            <td>
+              {{ row.description }}
+              <form class="fitment" method="post" action="/kailash/admin/parts/{{ row.id }}">
+                <img class="make-logo{% if not row.make %} is-empty{% endif %}" alt="" data-make="{{ row.make }}">
+                <select name="make" aria-label="Make">
+                  <option value="">Make</option>
+                  {% for make_name in ["Mahindra", "Tata", "Maruti", "Hyundai", "Toyota", "Honda", "Ashok Leyland"] %}
+                  <option{% if row.make == make_name %} selected{% endif %}>{{ make_name }}</option>
+                  {% endfor %}
+                  {% if row.make and row.make not in ["Mahindra", "Tata", "Maruti", "Hyundai", "Toyota", "Honda", "Ashok Leyland"] %}
+                  <option selected>{{ row.make }}</option>
+                  {% endif %}
+                </select>
+                <input name="model" value="{{ row.model }}" placeholder="Model" aria-label="Model">
+                <input name="make_year" value="{{ row.make_year }}" placeholder="Year, e.g. 2018 or 2015-2020" aria-label="Make year">
+                <img class="cat-logo{% if not row.category %} is-empty{% endif %}" alt="" data-category="{{ row.category }}">
+                <select name="category" aria-label="Category">
+                  <option value="">Category</option>
+                  {% for category_name in ["Brakes", "Filters", "Cooling", "Suspension", "Clutch", "Engine", "Electrical", "Body", "Steering", "Consumables", "Oils"] %}
+                  <option{% if row.category == category_name %} selected{% endif %}>{{ category_name }}</option>
+                  {% endfor %}
+                  {% if row.category and row.category not in ["Brakes", "Filters", "Cooling", "Suspension", "Clutch", "Engine", "Electrical", "Body", "Steering", "Consumables", "Oils"] %}
+                  <option selected>{{ row.category }}</option>
+                  {% endif %}
+                </select>
+                <button type="submit">Save</button>
+              </form>
+            </td>
+            <td>{{ row.qty_on_hand|int if row.qty_on_hand == row.qty_on_hand|int else row.qty_on_hand }}</td>
+            <td>₹{{ '%.2f'|format(row.last_rate_paise / 100) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="muted">No stock yet. Upload the first purchase invoice.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>Part requests</h2>
+      <p class="muted">Customer requests sent from the shop page, with the uploaded spare photo.</p>
+      {% if requests %}
+      <table>
+        <thead><tr><th>When</th><th>Customer</th><th>Part</th><th>Photo</th></tr></thead>
+        <tbody>
+          {% for row in requests %}
+          <tr>
+            <td>{{ row.created_at }}</td>
+            <td>{{ row.customer_name or "—" }}<div class="muted">{{ row.customer_phone }}</div></td>
+            <td>{{ row.part_name }}<div class="muted">{{ row.make }} {{ row.model }} {{ row.make_year }}</div></td>
+            <td><a href="/kailash/request-photo/{{ row.token }}">Open photo</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="muted">No part requests yet.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>Recent uploads</h2>
+      {% if imports %}
+      <table>
+        <thead><tr><th>Invoice</th><th>Supplier</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          {% for row in imports %}
+          <tr>
+            <td>{{ row.invoice_no or row.filename }}<div class="muted">{{ row.invoice_date }}</div></td>
+            <td>{{ row.supplier_name }}</td>
+            <td>{{ row.status }}{% if row.error %}<div class="muted">{{ row.error }}</div>{% endif %}</td>
+            <td><a href="/kailash/admin/imports/{{ row.id }}">Open</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="muted">No invoices uploaded yet.</p>
+      {% endif %}
+    </section>
+  </div>
+  <script>
+    (function () {
+      var logos = {
+        Mahindra: "/static/kailash/brands/mahindra.svg",
+        Tata: "/static/kailash/brands/tata.svg",
+        Maruti: "/static/kailash/brands/maruti.svg",
+        Hyundai: "/static/kailash/brands/hyundai.png",
+        Toyota: "/static/kailash/brands/toyota.png",
+        Honda: "/static/kailash/brands/honda.png",
+        "Ashok Leyland": "/static/kailash/brands/ashok-leyland.svg"
+      };
+      var categoryImages = {
+        Brakes: "/static/kailash/categories/brakes.png",
+        Filters: "/static/kailash/categories/filters.png",
+        Cooling: "/static/kailash/categories/cooling.png",
+        Suspension: "/static/kailash/categories/suspension.png",
+        Clutch: "/static/kailash/categories/clutch.png",
+        Engine: "/static/kailash/categories/engine.png",
+        Electrical: "/static/kailash/categories/electrical.png",
+        Body: "/static/kailash/categories/body.png",
+        Steering: "/static/kailash/categories/steering.png",
+        Consumables: "/static/kailash/categories/consumables.png",
+        Oils: "/static/kailash/categories/oils.png"
+      };
+      function paint(select) {
+        var img = select.form.querySelector(".make-logo");
+        var src = logos[select.value] || "";
+        img.src = src;
+        img.alt = select.value ? select.value + " logo" : "";
+        img.classList.toggle("is-empty", !src);
+      }
+      function paintCategory(select) {
+        var img = select.form.querySelector(".cat-logo");
+        var src = categoryImages[select.value] || "";
+        img.src = src;
+        img.alt = select.value || "";
+        img.classList.toggle("is-empty", !src);
+      }
+      document.querySelectorAll(".fitment select[name=make]").forEach(function (select) {
+        paint(select);
+        select.addEventListener("change", function () { paint(select); });
+      });
+      document.querySelectorAll(".fitment select[name=category]").forEach(function (select) {
+        paintCategory(select);
+        select.addEventListener("change", function () { paintCategory(select); });
+      });
+    })();
+  </script>
+</body>
+</html>
